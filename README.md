@@ -1,6 +1,6 @@
 # Real Time Lead Notification Pipeine
 
-!["Architecture Diagram"](images/RealTimeLeadNotificationPipeline.jpg)
+!["Architecture Diagram"](images/RealTimeNotificationServiceFinal.png)
 </br></br>
 Notification Pipeline that forwards received messages from Close API webhook that is ingested using an AWS API Endpoint, transfered to an SQS Queue, then saved to an S3 bucket. This busket is linked to an event trigger that schedules a 30 minuete wait task implemented to wait for lead assignment, then processed after gathering that lead assignment information  stored in a publically available S3 bucket, and an email is sent with all pertenant lead information using AWS SES.
 
@@ -34,4 +34,4 @@ The workflow was used to first run a suite of basic test to ensure no functional
 </br>
 
 ### Terraform
-Upon successful build Trerraform is completely responsible for creating, and maintaining all AWS resources,this entire environment can be created or destroyed with a command, and any changes made to the the lambda functions, the SQS Queue, the event bridge wait scheduler or the S3 buckets are handeled upon mervge to the production environment linked to the master repository branch in GitHub
+Upon successful build Trerraform is completely responsible for creating, and maintaining all AWS resources,this entire environment can be created or destroyed with a command (terraform plan/apply/destroy), and any changes made to the the lambda functions, the SQS Queue, the event bridge wait scheduler or the S3 buckets are handeled upon merge to the production environment linked to the master repository branch in GitHub using the exisint Actions Workflow. 
